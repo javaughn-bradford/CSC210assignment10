@@ -50,8 +50,34 @@ class WeightedGraph:
     # the entire graph to form a minimum-spanning-tree (MST)
     # Returns a list of weighted edges composing the MST
     def jarnik(self, start):
-        result = [] # final weighted edges in MST
-        # YOUR CODE HERE
+        result = []  # final weighted edges in MST
+        
+        visited = set()
+        pq = PriorityQueue()
+        
+        # Start from the given vertex
+        visited.add(start)
+        
+        # Push initial edges into priority queue
+        for edge in self.edges_from(start):
+            pq.put(edge)
+        
+        # Build MST
+        while not pq.empty() and len(result) < len(self._adjacency_list) - 1:
+            edge = pq.get()
+            
+            # Ignore edges going to visited nodes
+            if edge.to in visited:
+                continue
+            
+            # Take this edge
+            visited.add(edge.to)
+            result.append(edge)
+            
+            # Add new edges from this vertex
+            for next_edge in self.edges_from(edge.to):
+                if next_edge.to not in visited:
+                    pq.put(next_edge)
         
         return result
     
